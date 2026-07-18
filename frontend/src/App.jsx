@@ -1,15 +1,21 @@
+import { useState, useEffect } from 'react'
+import axios from 'axios'
 import Navbar from './components/Navbar'
 import StockCard from './components/StockCard'
 
-const stockList = [
-  { id: 1, name: 'Apple', price: 150 },
-  { id: 2, name: 'Tesla', price: 700 },
-  { id: 3, name: 'Google', price: 2800 },
-  { id: 4, name: 'Amazon', price: 3400 },
-  { id: 5, name: 'Microsoft', price: 310 },
-]
-
 function App() {
+  const [stockList, setStockList] = useState([])
+
+  useEffect(() => {
+    axios.get('http://localhost:8080/api/stocks')
+      .then((response) => {
+        setStockList(response.data)
+      })
+      .catch((error) => {
+        console.error('Error fetching stocks:', error)
+      })
+  }, [])
+
   return (
     <div>
       <Navbar />
