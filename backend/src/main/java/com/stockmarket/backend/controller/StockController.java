@@ -1,27 +1,30 @@
 package com.stockmarket.backend.controller;
 
 import com.stockmarket.backend.model.Stock;
+import com.stockmarket.backend.repository.StockRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
 public class StockController {
 
+    @Autowired
+    private StockRepository stockRepository;
+
     @GetMapping("/api/stocks")
     public List<Stock> getAllStocks() {
-        List<Stock> stocks = new ArrayList<>();
+        return stockRepository.findAll();
+    }
 
-        stocks.add(new Stock(1, "Apple", 150.0));
-        stocks.add(new Stock(2, "Tesla", 700.0));
-        stocks.add(new Stock(3, "Google", 2800.0));
-        stocks.add(new Stock(4, "Amazon", 3400.0));
-        stocks.add(new Stock(5, "Microsoft", 310.0));
-
-        return stocks;
+    @PostMapping("/api/stocks")
+    public Stock addStock(@RequestBody Stock stock) {
+        return stockRepository.save(stock);
     }
 }
